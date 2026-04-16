@@ -1,0 +1,74 @@
+class Node:
+    def __init__(self, value):
+        self.value = value
+        self.left = None
+        self.right = None
+
+class BinarySearchTree:
+    def __init__(self):
+        self.root = None
+
+    def insert(self, value):
+        if self.root is None:
+            self.root = Node(value)
+        else:
+            self._insert_recursive(self.root, value)
+
+    def _insert_recursive(self, node, value):
+        if value < node.value:
+            if node.left is None:
+                node.left = Node(value)
+            else:
+                self._insert_recursive(node.left, value)
+        elif value > node.value:
+            if node.right is None:
+                node.right = Node(value)
+            else:
+                self._insert_recursive(node.right, value)
+        # If equal, we ignore duplicates (can be adjusted if needed)
+
+    def sum_divisible_by_5(self):
+        return self._sum_divisible_recursive(self.root)
+
+    def _sum_divisible_recursive(self, node):
+        if node is None:
+            return 0
+        total = 0
+        if node.value % 5 == 0:
+            total += node.value
+        total += self._sum_divisible_recursive(node.left)
+        total += self._sum_divisible_recursive(node.right)
+        return total
+
+    def print_tree(self):
+        values = []
+        self._inorder(self.root, values)
+        print("Tree values (inorder):", values)
+
+    def _inorder(self, node, values):
+        if node:
+            self._inorder(node.left, values)
+            values.append(node.value)
+            self._inorder(node.right, values)
+
+
+def input_tree_values():
+    bst = BinarySearchTree()
+    user_input = input("Enter tree values (integers separated by spaces): ")
+    numbers = user_input.strip().split()
+    for num_str in numbers:
+        try:
+            value = int(num_str)
+            bst.insert(value)
+        except ValueError:
+            print(f"Skipping invalid input: {num_str}")
+    return bst
+
+
+if __name__ == "__main__":
+    tree = input_tree_values()
+
+    total = tree.sum_divisible_by_5()
+    print(f"Sum of values divisible by 5: {total}")
+
+    tree.print_tree()
